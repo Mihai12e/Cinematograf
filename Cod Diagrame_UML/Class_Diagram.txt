@@ -1,0 +1,63 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+enum RolUtilizator {
+  ADMINISTRATOR
+  UTILIZATOR
+}
+
+class Utilizator {
+  - id : int
+  - nume : String
+  - email : String
+  - parolaHash : String
+  - rol : RolUtilizator
+  + autentifica(email : String, parola : String) : boolean
+  + areDrepturiAdmin() : boolean
+}
+
+class Gen {
+  - id : int
+  - denumire : String
+}
+
+class Film {
+  - id : int
+  - titlu : String
+  - regizor : String
+  - anLansare : int
+  - durataMinute : int
+  - rating : double
+  - descriere : String
+  + actualizeazaDetalii(titlu : String, regizor : String, an : int, durata : int) : void
+}
+
+class FiltruCautare {
+  - titlu : String
+  - regizor : String
+  - genId : int
+  + esteGol() : boolean
+}
+
+class StatisticaFilme {
+  - totalFilme : int
+  - filmePeGen : Map<String, Integer>
+  - filmePeRegizor : Map<String, Integer>
+  - ratingMediu : double
+  + calculeazaStatistici(filme : List<Film>) : void
+}
+
+class ServiciuFilme {
+  + cautaSiFiltreaza(filtru : FiltruCautare) : List<Film>
+  + adaugaFilm(film : Film) : void
+  + editeazaFilm(film : Film) : void
+  + stergeFilm(filmId : int) : void
+  + genereazaStatistici() : StatisticaFilme
+}
+
+Utilizator "1" --> "1" RolUtilizator : are rolul
+Film "*" --> "1..*" Gen : aparține genului
+ServiciuFilme ..> Film : gestionează
+ServiciuFilme ..> FiltruCautare : aplică
+ServiciuFilme ..> StatisticaFilme : produce
+@enduml

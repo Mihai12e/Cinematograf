@@ -1,0 +1,39 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Utilizator" as User
+actor "Administrator" as Admin
+
+rectangle "Aplicație Desktop: Gestionarea Cinematografului" {
+  usecase "Autentificare în sistem" as UC_Auth
+  usecase "Căutare și filtrare filme\n(după titlu, regizor, gen)" as UC_Search
+  usecase "Vizualizare detalii film" as UC_Details
+  usecase "Vizualizare statistici filme" as UC_Stats
+  
+  usecase "Adăugare film" as UC_Add
+  usecase "Editare film" as UC_Edit
+  usecase "Ștergere film" as UC_Delete
+  usecase "Gestionare utilizatori / roluri" as UC_Users
+  
+  usecase "Verificare credențiale și rol" as UC_Verify
+  usecase "Export raport statistici" as UC_Export
+}
+
+' Relații Utilizator
+User --> UC_Auth
+User --> UC_Search
+User --> UC_Details
+User --> UC_Stats
+
+' Moștenire rol: Administratorul are drepturile Utilizatorului + funcții administrative
+Admin --|> User
+Admin --> UC_Add
+Admin --> UC_Edit
+Admin --> UC_Delete
+Admin --> UC_Users
+
+' Include & Extend
+UC_Auth ..> UC_Verify : <<include>>
+UC_Stats ..> UC_Export : <<extend>>
+@enduml
